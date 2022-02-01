@@ -57,28 +57,19 @@ on behalf of a user with administrator rights. Only relevant if _ns_types_ inclu
 
 
 ##### &nbsp;&nbsp;&nbsp;&nbsp;`Namespace.enter()`
-&nbsp;&nbsp;&nbsp;&nbsp;**[enter](#namespaceenter)**(_target, *args, **kwargs_)\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Enter into **namespace** and execute _target_ function with its _args_ and _kwargs_.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Exiting namespaces will happen automatically. But if this needs to be done inside the _target_ function,\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-pass the **namespace** object as one of the parameters to it and call the [_exit()_](#namespaceexit) method.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-If an error occurs while entering into **namespace**, it will be written to the _errors_ attribute in the format "_ns_type: error_",\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-and if it was not the only _ns_type_, work will continue.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ * **[enter](#namespaceenter)**(_target, *args, **kwargs_)\
+Enter into **namespace** and execute _target_ function with its _args_ and _kwargs_.
+Exiting namespaces will happen automatically. But if this needs to be done inside the _target_ function,
+pass the **namespace** object as one of the parameters to it and call the [_exit()_](#namespaceexit) method.
+If an error occurs while entering into **namespace**, it will be written to the _errors_ attribute in the format "_ns_type: error_",
+and if it was not the only _ns_type_, work will continue.
 Errors caused by the operation of the _target_ function will be ignored, so take care of them yourself.
 
 
 ##### &nbsp;&nbsp;&nbsp;&nbsp;`Namespace.exit()`
-&nbsp;&nbsp;&nbsp;&nbsp;**[exit](#namespaceexit)**(_errcode=0_)\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Exit from **namespace** and set the _errcode_ if required.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-You usually don't need to call this function yourself.\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ * **[exit](#namespaceexit)**(_errcode=0_)\
+Exit from **namespace** and set the _errcode_ if required.
+You usually don't need to call this function yourself.
 If the _errcode_ is set to 11 (`EAGAIN`), the _retry_ attribute will be set to True.
 
 
